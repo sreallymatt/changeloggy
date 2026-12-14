@@ -32,26 +32,3 @@ jobs:
           !contains(github.event.pull_request.labels.*.name, 'github_actions')
         id: check
         run: changeloggy check --pr ${{ github.event.pull_request.number }}
-
-      - name: Save PR number
-        if: always()
-        run: |
-          mkdir -p artifacts
-          echo "${{ github.event.pull_request.number }}" > artifacts/pr-number
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: success()
-        with:
-          name: changelog-check-${{ github.event.pull_request.number }}-${{ github.run_id }}
-          path: artifacts/
-
-      - name: Save types table on failure
-        if: failure() && steps.check.outcome == 'failure'
-        run: |
-          changeloggy types > artifacts/types-table
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: failure() && steps.check.outcome == 'failure'
-        with:
-          name: changelog-check-failed-${{ github.event.pull_request.number }}-${{ github.run_id }}
-          path: artifacts/
