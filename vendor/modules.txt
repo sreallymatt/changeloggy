@@ -22,7 +22,7 @@ github.com/google/go-cmp/cmp/internal/value
 # github.com/hashicorp/go-azure-helpers v0.83.0
 ## explicit; go 1.26.11
 github.com/hashicorp/go-azure-helpers/lang/pointer
-# github.com/hashicorp/hcl/v2 v2.25.0
+# github.com/hashicorp/hcl/v2 v2.26.0
 ## explicit; go 1.25.0
 github.com/hashicorp/hcl/v2
 github.com/hashicorp/hcl/v2/ext/customdecode
